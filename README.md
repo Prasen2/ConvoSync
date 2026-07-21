@@ -154,6 +154,4 @@ I architected the overall system, shaped the product flow, and iterated on the e
 ## Screenshots
 ![alt text](ConvoSync.png)
 
-## License
 
-ConvoSync is released under the MIT License.
