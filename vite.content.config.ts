@@ -1,13 +1,14 @@
 import { defineConfig } from "vite";
 
 /**
- * Builds the MV3 content script independently so it is emitted as one classic script.
- * Chrome content scripts cannot load Vite's ES-module chunks at runtime.
+ * Builds the MV3 content script independently as one classic IIFE script.
+ * Outputs to `dist/` for Chromium or `dist-firefox/` when `--mode firefox` is passed.
  */
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   build: {
-    outDir: "dist",
+    outDir: mode === "firefox" ? "dist-firefox" : "dist",
     emptyOutDir: false,
+    copyPublicDir: false,
     lib: {
       entry: "src/content/index.ts",
       formats: ["iife"],
@@ -19,4 +20,4 @@ export default defineConfig({
       }
     }
   }
-});
+}));

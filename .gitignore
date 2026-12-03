@@ -3,15 +3,19 @@ node_modules/
 .pnp
 .pnp.js
 
-# Build output
+# Build output & release packages
 dist/
 dist-firefox/
+dist-firefox-android/
+web-ext-artifacts/
 *.tsbuildinfo
+*.zip
+*.xpi
 
-# Environment
+# Environment & secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # IDE
 .vscode/*

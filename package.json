@@ -2,18 +2,21 @@
   "name": "convosync",
   "version": "0.1.0",
   "private": true,
-  "description": "A local-first AI conversation bridge Chrome extension.",
+  "description": "A local-first AI conversation bridge WebExtension.",
   "type": "module",
   "scripts": {
-    "dev": "vite build --watch & vite build --config vite.content.config.ts --watch",
-    "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts",
+    "dev": "vite build --watch & vite build --config vite.background.config.ts --watch & vite build --config vite.content.config.ts --watch & vite build --config vite.network-hook.config.ts --watch",
+    "build": "tsc --noEmit && vite build && vite build --config vite.background.config.ts && vite build --config vite.content.config.ts && vite build --config vite.network-hook.config.ts",
+    "build:firefox": "tsc --noEmit && vite build --mode firefox && vite build --config vite.background.config.ts --mode firefox && vite build --config vite.content.config.ts --mode firefox && vite build --config vite.network-hook.config.ts --mode firefox",
+    "build:all": "npm run build && npm run build:firefox",
+    "package:amo-source": "zip -r convosync-amo-source.zip src public package.json package-lock.json tsconfig.json vite.config.ts vite.background.config.ts vite.content.config.ts vite.network-hook.config.ts tailwind.config.ts postcss.config.cjs popup.html node-builtins.d.ts BUILD.md README.md -x '*/node_modules/*' '*/dist/*' '*/dist-firefox/*' '*/.git/*' '*.DS_Store'",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-react": "^6.0.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "vite": "latest"
+    "vite": "^8.1.5"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.270",

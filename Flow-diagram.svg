@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2492.9964999999997 1088" width="2492.9964999999997" height="1088" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="Page" x1="118.48149999999998" y1="70" x2="118.48149999999998" y2="1058" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Hook" x1="310.9915" y1="70" x2="310.9915" y2="1058" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="CS" x1="669.6795000000002" y1="70" x2="669.6795000000002" y2="1058" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="BG" x1="1066.0895" y1="70" x2="1066.0895" y2="1058" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="IDB" x1="1384.0915" y1="70" x2="1384.0915" y2="1058" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Popup" x1="1599.5725" y1="70" x2="1599.5725" y2="1058" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="Target" x1="2068.4505" y1="70" x2="2068.4505" y2="1058" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="block" data-type="alt" data-label="Tainted Cross-Origin Image or Document">
+  <rect x="577.1260000000002" y="518" width="780.9654999999998" height="170" rx="0" ry="0" fill="none" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="577.1260000000002" y="518" width="282" height="20" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="585.1260000000002" y="528" font-size="11" font-weight="600" fill="var(--_text-sec)" dy="3.8499999999999996">alt [Tainted Cross-Origin Image or Document]</text>
+</g>
+<g class="message" data-from="Page" data-to="Hook" data-label="fetch() / XHR / history.pushState" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="1">
+  <line x1="118.48149999999998" y1="90" x2="310.9915" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="130.23649999999998" y="71.85" width="169" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="214.73649999999998" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">fetch() / XHR / history.pushState</text>
+  <circle class="sequence-number" cx="118.48149999999998" cy="90" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="118.48149999999998" y="90" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">1</text>
+</g>
+<g class="message" data-from="Hook" data-to="CS" data-label="window.postMessage(ROUTE_CHANGED / NETWORK_PAYLOAD)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="2">
+  <line x1="310.9915" y1="130" x2="669.6795000000002" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="313.8355000000001" y="111.85" width="353" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="490.3355000000001" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">window.postMessage(ROUTE_CHANGED / NETWORK_PAYLOAD)</text>
+  <circle class="sequence-number" cx="310.9915" cy="130" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="310.9915" y="130" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">2</text>
+</g>
+<g class="message" data-from="CS" data-to="CS" data-label="Parse JSON/SSE into conversationCache" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="3">
+  <polyline points="669.6795000000002,170 699.6795000000002,170 699.6795000000002,190 669.6795000000002,190" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="704.6795000000002" y="171.85" width="227" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="707.6795000000002" y="180" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Parse JSON/SSE into conversationCache</text>
+  <circle class="sequence-number" cx="669.6795000000002" cy="170" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="669.6795000000002" y="170" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">3</text>
+</g>
+<g class="message" data-from="CS" data-to="BG" data-label="runtime.sendMessage(ROUTE_CHANGED / CACHE_UPDATED)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="4">
+  <line x1="669.6795000000002" y1="240" x2="1066.0895" y2="240" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="698.3845000000001" y="221.85" width="339" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="867.8845000000001" y="230" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">runtime.sendMessage(ROUTE_CHANGED / CACHE_UPDATED)</text>
+  <circle class="sequence-number" cx="669.6795000000002" cy="240" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="669.6795000000002" y="240" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">4</text>
+</g>
+<g class="message" data-from="Popup" data-to="Popup" data-label="User clicks Extract -&gt; ensureHostPermissions / requestBroadImageHostPermission" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="5">
+  <polyline points="1599.5725,280 1629.5725,280 1629.5725,300 1599.5725,300" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1634.5725" y="281.85" width="441" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1637.5725" y="290" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">User clicks Extract -&gt; ensureHostPermissions / requestBroadImageHostPermission</text>
+  <circle class="sequence-number" cx="1599.5725" cy="280" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1599.5725" y="280" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">5</text>
+</g>
+<g class="message" data-from="Popup" data-to="CS" data-label="tabs.sendMessage(EXTRACT_ACTIVE_CONVERSATION)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="6">
+  <line x1="1599.5725" y1="350" x2="669.6795000000002" y2="350" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="978.1260000000002" y="331.85" width="313" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1134.6260000000002" y="340" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">tabs.sendMessage(EXTRACT_ACTIVE_CONVERSATION)</text>
+  <circle class="sequence-number" cx="1599.5725" cy="350" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1599.5725" y="350" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">6</text>
+</g>
+<g class="message" data-from="CS" data-to="CS" data-label="Tier 1 Cache -&gt; Tier 2 API Hydrate -&gt; Tier 3 DOM + Live Image Harvest" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="7">
+  <polyline points="669.6795000000002,390 699.6795000000002,390 699.6795000000002,410 669.6795000000002,410" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="704.6795000000002" y="391.85" width="361" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="707.6795000000002" y="400" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Tier 1 Cache -&gt; Tier 2 API Hydrate -&gt; Tier 3 DOM + Live Image Harvest</text>
+  <circle class="sequence-number" cx="669.6795000000002" cy="390" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="669.6795000000002" y="390" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">7</text>
+</g>
+<g class="message" data-from="CS" data-to="CS" data-label="Tier A Canvas/OffscreenCanvas toBlob" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="8">
+  <polyline points="669.6795000000002,460 699.6795000000002,460 699.6795000000002,480 669.6795000000002,480" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="704.6795000000002" y="461.85" width="212" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="707.6795000000002" y="470" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Tier A Canvas/OffscreenCanvas toBlob</text>
+  <circle class="sequence-number" cx="669.6795000000002" cy="460" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="669.6795000000002" y="460" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">8</text>
+</g>
+<g class="message" data-from="CS" data-to="BG" data-label="runtime.sendMessage(FETCH_REMOTE_ASSET)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="9">
+  <line x1="669.6795000000002" y1="558" x2="1066.0895" y2="558" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="732.3845000000001" y="539.85" width="271" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="867.8845000000001" y="548" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">runtime.sendMessage(FETCH_REMOTE_ASSET)</text>
+  <circle class="sequence-number" cx="669.6795000000002" cy="558" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="669.6795000000002" y="558" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">9</text>
+</g>
+<g class="message" data-from="BG" data-to="BG" data-label="Domain-aware fetch(include vs omit) + image/* check" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="10">
+  <polyline points="1066.0895,598 1096.0895,598 1096.0895,618 1066.0895,618" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1101.0895" y="599.85" width="275" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1104.0895" y="608" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Domain-aware fetch(include vs omit) + image/* check</text>
+  <circle class="sequence-number" cx="1066.0895" cy="598" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1066.0895" y="598" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">10</text>
+</g>
+<g class="message" data-from="BG" data-to="CS" data-label="Base64 + mimeType" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="11">
+  <line x1="1066.0895" y1="668" x2="669.6795000000002" y2="668" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="811.8845000000001" y="649.85" width="112" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="867.8845000000001" y="658" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Base64 + mimeType</text>
+  <circle class="sequence-number" cx="1066.0895" cy="668" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1066.0895" y="668" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">11</text>
+</g>
+<g class="message" data-from="CS" data-to="BG" data-label="runtime.sendMessage(STAGE_ASSET)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="12">
+  <line x1="669.6795000000002" y1="708" x2="1066.0895" y2="708" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="760.3845000000001" y="689.85" width="215" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="867.8845000000001" y="698" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">runtime.sendMessage(STAGE_ASSET)</text>
+  <circle class="sequence-number" cx="669.6795000000002" cy="708" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="669.6795000000002" y="708" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">12</text>
+</g>
+<g class="message" data-from="BG" data-to="IDB" data-label="putAsset(Blob or xmlContent)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="13">
+  <line x1="1066.0895" y1="748" x2="1384.0915" y2="748" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1147.0905" y="729.85" width="156" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1225.0905" y="738" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">putAsset(Blob or xmlContent)</text>
+  <circle class="sequence-number" cx="1066.0895" cy="748" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1066.0895" y="748" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">13</text>
+</g>
+<g class="message" data-from="CS" data-to="Popup" data-label="ExtensionResponse(conversation)" data-line-style="dashed" data-arrow-head="filled" data-self="false" data-step="14">
+  <line x1="669.6795000000002" y1="788" x2="1599.5725" y2="788" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <rect x="1039.6260000000002" y="769.85" width="190" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1134.6260000000002" y="778" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">ExtensionResponse(conversation)</text>
+  <circle class="sequence-number" cx="669.6795000000002" cy="788" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="669.6795000000002" y="788" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">14</text>
+</g>
+<g class="message" data-from="Popup" data-to="IDB" data-label="getAssetSummariesByConvo()" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="15">
+  <line x1="1599.5725" y1="828" x2="1384.0915" y2="828" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1408.8319999999999" y="809.85" width="166" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1491.8319999999999" y="818" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">getAssetSummariesByConvo()</text>
+  <circle class="sequence-number" cx="1599.5725" cy="828" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1599.5725" y="828" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">15</text>
+</g>
+<g class="message" data-from="Popup" data-to="BG" data-label="runtime.sendMessage(BRIDGE_INJECT)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="16">
+  <line x1="1599.5725" y1="868" x2="1066.0895" y2="868" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1222.3310000000001" y="849.85" width="221" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1332.8310000000001" y="858" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">runtime.sendMessage(BRIDGE_INJECT)</text>
+  <circle class="sequence-number" cx="1599.5725" cy="868" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1599.5725" y="868" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">16</text>
+</g>
+<g class="message" data-from="BG" data-to="IDB" data-label="getAssetsByIds() + purgeExpiredAssets()" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="17">
+  <line x1="1066.0895" y1="908" x2="1384.0915" y2="908" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1113.0905" y="889.85" width="224" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1225.0905" y="898" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">getAssetsByIds() + purgeExpiredAssets()</text>
+  <circle class="sequence-number" cx="1066.0895" cy="908" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1066.0895" y="908" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">17</text>
+</g>
+<g class="message" data-from="BG" data-to="Target" data-label="scripting.executeScript(Files + formatted prompt)" data-line-style="solid" data-arrow-head="filled" data-self="false" data-step="18">
+  <line x1="1066.0895" y1="948" x2="2068.4505" y2="948" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="1438.77" y="929.85" width="257" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="1567.27" y="938" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">scripting.executeScript(Files + formatted prompt)</text>
+  <circle class="sequence-number" cx="1066.0895" cy="948" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="1066.0895" y="948" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">18</text>
+</g>
+<g class="message" data-from="Target" data-to="Target" data-label="DataTransfer (&lt;input type=file&gt; / paste) + MutationObserver -&gt; inject prompt" data-line-style="solid" data-arrow-head="filled" data-self="true" data-step="19">
+  <polyline points="2068.4505,988 2098.4505,988 2098.4505,1008 2068.4505,1008" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <rect x="2103.4505" y="989.85" width="390" height="16.3" rx="2" ry="2" fill="var(--bg)" />
+  <text x="2106.4505" y="998" font-size="11" text-anchor="start" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">DataTransfer (&lt;input type=file&gt; / paste) + MutationObserver -&gt; inject prompt</text>
+  <circle class="sequence-number" cx="2068.4505" cy="988" r="9" fill="var(--_arrow)" stroke="var(--bg)" stroke-width="1" />
+  <text x="2068.4505" y="988" class="sequence-number-label" font-size="10" text-anchor="middle" font-weight="600" fill="var(--bg)" dy="3.5">19</text>
+</g>
+<g class="actor" data-id="Page" data-label="Host AI Tab (MAIN world)" data-type="participant">
+  <rect x="30" y="30" width="176.96299999999997" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="118.48149999999998" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Host AI Tab (MAIN world)</text>
+</g>
+<g class="actor" data-id="Hook" data-label="network-hook.js" data-type="participant">
+  <rect x="246.96299999999997" y="30" width="128.057" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="310.9915" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">network-hook.js</text>
+</g>
+<g class="actor" data-id="CS" data-label="content.js (ISOLATED)" data-type="participant">
+  <rect x="587.1260000000002" y="30" width="165.10699999999997" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="669.6795000000002" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">content.js (ISOLATED)</text>
+</g>
+<g class="actor" data-id="BG" data-label="background.js" data-type="participant">
+  <rect x="1006.1365000000001" y="30" width="119.906" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1066.0895" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">background.js</text>
+</g>
+<g class="actor" data-id="IDB" data-label="ConvoSyncAssetsDB" data-type="participant">
+  <rect x="1302.6495" y="30" width="162.88399999999996" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1384.0915" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">ConvoSyncAssetsDB</text>
+</g>
+<g class="actor" data-id="Popup" data-label="popup.html / popup-app.tsx" data-type="participant">
+  <rect x="1505.5335" y="30" width="188.07799999999997" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1599.5725" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">popup.html / popup-app.tsx</text>
+</g>
+<g class="actor" data-id="Target" data-label="Target AI Tab" data-type="participant">
+  <rect x="2011.4615" y="30" width="113.978" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2068.4505" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Target AI Tab</text>
+</g>
+</svg>

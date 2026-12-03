@@ -3,19 +3,46 @@
   "name": "ConvoSync",
   "version": "0.1.0",
   "description": "A local-first bridge for AI conversations.",
-  "permissions": ["activeTab", "clipboardWrite", "storage", "tabs", "scripting", "downloads"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "contextMenus",
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "scripting",
+    "downloads"
+  ],
   "host_permissions": [
     "https://chatgpt.com/*",
     "https://chat.openai.com/*",
+    "https://*.oaiusercontent.com/*",
+    "https://files.oaiusercontent.com/*",
+    "https://oaidalleapiprodscus.blob.core.windows.net/*",
     "https://claude.ai/*",
-    "https://gemini.google.com/*",
-    "https://perplexity.ai/*",
-    "https://www.perplexity.ai/*",
-    "https://copilot.microsoft.com/*"
+    "https://*.claude.ai/*",
+    "https://*.claudeusercontent.com/*",
+    "https://*.anthropic.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
   ],
   "action": {
     "default_title": "ConvoSync",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
   },
   "background": { "service_worker": "background.js", "type": "module" },
   "content_scripts": [
@@ -23,11 +50,17 @@
       "matches": [
         "https://chatgpt.com/*",
         "https://chat.openai.com/*",
-        "https://claude.ai/*",
-        "https://gemini.google.com/*",
-        "https://perplexity.ai/*",
-        "https://www.perplexity.ai/*",
-        "https://copilot.microsoft.com/*"
+        "https://claude.ai/*"
+      ],
+      "js": ["network-hook.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"

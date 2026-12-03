@@ -1,157 +1,90 @@
 # ConvoSync
 
-AI Conversation Bridge for Chrome — built for the OpenAI Build Week 2026 Developer Tools track.
+**Local-first AI conversation and asset bridge for Firefox, Chrome, and Edge (Manifest V3).**
 
-[![Built with React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite)](https://vitejs.dev/)
-[![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome)](https://developer.chrome.com/docs/extensions/mv3/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
+ConvoSync extracts full conversations—including verbatim code blocks, system instructions, generated/uploaded images, and documents—from **ChatGPT** and **Claude**, stages binary assets locally in IndexedDB, exports formatted **PDFs** (with embedded images) and **Markdown**, and injects structured context plus real file attachments directly into another AI workspace with zero external servers.
 
-ConvoSync turns fragmented AI conversations into portable, context-preserving artifacts. Instead of treating each model as an isolated silo, it extracts, structures, and reuses conversations across platforms so research, debugging, and long-form thinking can continue without losing momentum.
+---
 
-## The Problem
+## Key Features
 
-Modern AI workflows are fragmented.
+- **3-Tier Self-Healing Extraction**
+  - **Tier 1 (`MAIN`-World Network Interception):** Non-destructively clones `fetch` and `XMLHttpRequest` payloads (`mapping` tree traversal & delta-encoded SSE on ChatGPT, `chat_conversations` / SSE streams on Claude) and tracks SPA route changes via `history.pushState` / `replaceState` / `popstate`.
+  - **Tier 2 (Cold-Start API Recovery):** Automatically hydrates already-open ChatGPT or Claude tabs on demand using cookie/session auth without requiring a page reload.
+  - **Tier 3 (Multi-Schema DOM Fallback):** Falls back to resilient DOM extraction supporting both modern and legacy ChatGPT/Claude turn containers.
+- **Image, Canvas & SVG Pipeline**
+  - Captures rendered `<img>` elements (including GenUI `<AsyncImage>` / `<AsyncImageGroup>` cards), `<canvas>` drawings, and inline `<svg>` diagrams.
+  - Uses Tier A in-page canvas extraction first (zero extra network calls) and falls back to Tier B domain-aware background fetches (`credentials: "include"` only on first-party AI CDNs; `credentials: "omit"` on public CDNs, with private/local network hosts blocked).
+  - Rasterizes `.svg` and `.webp` images to `image/png` so every target LLM accepts them natively.
+- **Per-Tab Persistence, Selective Image Control & Context Menu Capture**
+  - Persists extracted conversations, options (**Include Images** toggle), and captured images per `tabId` in `chrome.storage.session` (automatically cleaned up on tab close or via **Clear / Reset**).
+  - Right-click any image on ChatGPT or Claude and select **Add image to ConvoSync** (`contextMenus`) to capture and stage just that image without overwriting existing extracted text.
+  - Preview all captured images in the popup grid and uncheck or remove individual images before exporting or bridging.
+- **Local IndexedDB Binary Staging (`ConvoSyncAssetsDB`)**
+  - Stores raw `Blob`s in extension-origin `IndexedDB` (never `chrome.storage.local` Base64) with automatic **24-hour TTL cleanup**.
+- **PDF Export & Programmatic Bridge Injection**
+  - **Download PDF:** Generates a self-contained, multi-page PDF locally (with headings, shaded code blocks, embedded JPEG-encoded images, and page footers) and downloads it cleanly via the persistent background script.
+  - **Bridge to ChatGPT / Claude:** Reconstructs `File` objects and injects them via `<input type="file">` (`DataTransfer`) or `ClipboardEvent("paste")` fallback, using a `MutationObserver` synchronization guard before inserting prompt text.
 
-- Research begins in ChatGPT, continues in Claude, and gets referenced later in Gemini or Copilot.
-- Long conversations become hard to reuse when they are trapped inside a single interface.
-- Important context — system instructions, tables, code blocks, attachments, and role-based turns — is often lost when moving between tools.
-
-ConvoSync addresses that gap with a local-first bridge for AI conversation portability.
-
-## The Solution
-
-ConvoSync is a Chrome extension that:
-
-- extracts conversations from multiple AI platforms directly from the rendered DOM,
-- preserves structure and context rather than flattening everything into plain text,
-- chunks long conversations at semantic boundaries,
-- exports to Markdown, NotebookLM-style source documents, or bridge targets in other AI tools.
-
-### Key features
-
-- 🧠 Multi-platform extraction for ChatGPT, Claude, Gemini, Perplexity, and Copilot
-- ✂️ Smart chunking with semantic boundary detection, overlap context, and code-block preservation
-- 🧾 Context preservation for roles, tables, file attachments, code fences with language tags, and system instructions
-- 🔄 Bridge injection into Gemini or Claude text areas via Chrome extension scripting
-- 📓 NotebookLM export for structured source documents
-- 📄 Markdown export with attachment appendices
-- 📎 Attachment detection for PDFs, images, spreadsheets, and code files
-
-
-## Installation
-
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Build the extension:
-
-```bash
-npm run build
-```
-
-3. Load the extension in Chrome:
-   - Open `chrome://extensions`
-   - Enable Developer mode
-   - Click "Load unpacked"
-   - Select the generated `dist` directory
-
-4. Open a supported AI conversation page and click the ConvoSync extension icon.
-
-### Quick test without rebuilding
-
-If you already built once, you can load the existing `dist` folder directly to test the current build without rerunning the full build step.
-
-### Run locally in development
-
-```bash
-npm run dev
-```
-
-This watches for changes while you iterate on the popup, background worker, or content scripts.
-
-## Usage
-
-### 1. Extract a conversation
-
-Open a supported conversation page, then use the extension popup to extract the current conversation. ConvoSync reads the rendered page and normalizes it into a structured representation.
-
-### 2. Bridge to another tool
-
-Use the bridge workflow to send the formatted conversation into a target text area on compatible platforms such as Gemini or Claude.
-
-### 3. Export
-
-Choose from:
-
-- Markdown export
-- NotebookLM-style structured export
-- Attachment-aware exports for downstream review
-
-## Architecture
-
-ConvoSync uses a layered architecture that keeps the core logic platform-agnostic while allowing per-platform DOM extraction.
-
-```text
-Chrome Page (ChatGPT / Claude / Gemini / Copilot / Perplexity)
-        │
-        ▼
-Content Script / DOM Extractor
-        │
-        ▼
-Parser + Normalization Engine
-        │
-        ├── Smart Chunker
-        ├── Context Preservation Engine
-        └── Export / Bridge Layer
-                    │
-                    ├── Markdown Export
-                    ├── NotebookLM Export
-                    └── Injection into target text areas
-```
-
-### Key technical decisions
-
-- Local-first execution: no server-side dependency is required for the core workflow.
-- DOM-based extraction: the extension works from the rendered conversation UI instead of relying on fragile APIs.
-- Semantic chunking: long conversations are split at context-aware boundaries instead of arbitrary token counts.
-- Structured preservation: roles, code fences, tables, files, and instructions are retained as first-class content.
-
-## Codex Story
-
-Codex accelerated the implementation in several high-value areas:
-
-- It wrote the multi-platform DOM parsers for ChatGPT, Claude, and Gemini, each of which renders conversation UIs differently under React hydration, lazy loading, and dynamic DOM updates.
-- It designed the smart chunking algorithm, including semantic boundary detection, token-aware splitting, overlap context, and code block preservation.
-- It built the bridge injection layer using Chrome Manifest V3 scripting, cross-tab messaging, and target text-area detection.
-- It authored the context preservation engine for system instructions, role-aware structure, topic detection, and rich export formatting.
-
-I architected the overall system, shaped the product flow, and iterated on the experience so the extension feels like a complete tool rather than a technical prototype.
+---
 
 ## Supported Platforms
 
-| Platform | Status | Notes |
-| --- | --- | --- |
-| ChatGPT | ✅ Supported | Conversation extraction and Markdown export |
-| Claude | ✅ Supported | Rich structure preservation and bridge support |
-| Gemini | ✅ Supported | Extraction plus bridge injection into text areas |
-| Perplexity | ✅ Supported | Conversation capture and structured export |
-| Copilot | ✅ Supported | Extraction support for the current experience |
+| Platform | Extraction | Assets & Images | Bridge Injection |
+| --- | --- | --- | --- |
+| **ChatGPT** (`chatgpt.com`, `chat.openai.com`) | Network JSON/SSE + Cold-Start + DOM | GenUI `<img>`, DALL-E, `<canvas>`, `<svg>`, files | File input + paste fallback + prompt |
+| **Claude** (`claude.ai`) | Network JSON/SSE + Cold-Start + DOM | Images, `<canvas>`, `<svg>`, attachments, artifacts | File input + paste fallback + prompt |
 
-## Tech Stack
+---
 
-- React 18
-- TypeScript (strict mode)
-- Vite
-- Tailwind CSS
-- Chrome Manifest V3
-- Chrome extension APIs (`scripting`, `tabs`, `storage`, `downloads`)
+## Architecture
 
-## Screenshots
-![alt text](ConvoSync.png)
+![ConvoSync Architecture Flow](./Flow-diagram.svg)
 
+---
 
+## Permissions & Privacy Breakdown
+
+ConvoSync runs **100% locally in your browser** with zero telemetry, analytics, or external backend servers.
+
+| Permission / Host | Why It Is Needed |
+| --- | --- |
+| `activeTab` | Reads the currently active AI conversation tab when you click Extract. |
+| `tabs` | Locates your open target AI tab (ChatGPT or Claude) for cross-tab bridge injection, syncs SPA route changes, and cleans up persisted tab state on tab close. |
+| `scripting` | Injects reconstructed `File` attachments and formatted prompt text into the target AI composer. |
+| `storage` & `unlimitedStorage` | Persists per-tab extraction state locally in `chrome.storage.session` / `chrome.storage.local` and permits binary asset staging in extension-origin `IndexedDB` (`ConvoSyncAssetsDB`). |
+| `contextMenus` | Adds the **"Add image to ConvoSync"** right-click menu item on supported AI conversation pages. |
+| `clipboardWrite` | Copies Markdown or serves as fallback when a target composer selector is unavailable. |
+| `downloads` | Saves exported `.pdf` files locally via the background script. |
+| First-party `host_permissions` (`chatgpt.com`, `claude.ai`, and their CDNs) | Enables network/DOM extraction and authenticated `credentials: "include"` fetches for signed first-party images and attachments. On Firefox MV3, requested explicitly via user gesture. |
+| `optional_host_permissions` (`https://*/*`) | Optional permission requested only if you approve capturing third-party web images embedded in AI responses (e.g., Wikimedia, NASA, Bing) that lack CORS headers. Basic conversation extraction still works if declined. |
+
+See [PRIVACY.md](PRIVACY.md) for the full privacy policy and [BUILD.md](BUILD.md) for reproducible Firefox AMO build instructions.
+
+---
+
+## Installation & Development
+
+### Prerequisites
+- **Node.js:** `^20.19.0` or `>=22.12.0` (tested on `v22.22.3`)
+- **npm:** `>=10.0.0` (tested on `10.9.8`)
+
+### Build from Source
+
+```bash
+npm ci
+npm run build:all
+```
+
+- **Firefox (`dist-firefox/`):**
+  1. Open `about:debugging#/runtime/this-firefox` in Firefox (`140.0+`).
+  2. Click **Load Temporary Add-on…** and select `dist-firefox/manifest.json`.
+- **Chrome / Edge (`dist/`):**
+  1. Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
+  2. Click **Load unpacked** and select `dist/`.
+
+### Usage
+1. Open a ChatGPT or Claude conversation tab and click the **ConvoSync** toolbar icon.
+2. Choose whether to **Include Images** and click **Extract conversation** (approve Firefox host permissions when prompted).
+3. Review extracted messages, preview/filter captured images, or right-click any image on the page and choose **Add image to ConvoSync**.
+4. Click **Bridge to ChatGPT / Claude** (with another supported AI tab open) to inject files and context, click **Copy Markdown**, or click **Download PDF** to save a portable PDF.

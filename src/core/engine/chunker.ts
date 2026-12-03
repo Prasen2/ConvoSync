@@ -1,4 +1,5 @@
 import type { CodeBlock, Conversation, Message } from "../models";
+import { extractTopKeywords } from "./context";
 
 /** Options controlling the size and continuity of exported conversation segments. */
 export interface ChunkOptions {
@@ -170,12 +171,7 @@ function splitProse(prose: string): string[] {
 }
 
 function extractKeywords(values: string[], maximum: number): string[] {
-  const stopWords = new Set(["about", "after", "again", "also", "been", "being", "could", "from", "have", "into", "just", "more", "that", "than", "their", "there", "these", "they", "this", "what", "when", "with", "would", "your"]);
-  const counts = new Map<string, number>();
-  values.join(" ").toLowerCase().match(/[a-z][a-z0-9-]{2,}/g)?.forEach((word) => {
-    if (!stopWords.has(word)) counts.set(word, (counts.get(word) ?? 0) + 1);
-  });
-  return [...counts.entries()].sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0])).slice(0, maximum).map(([word]) => word);
+  return extractTopKeywords(values, maximum);
 }
 
 function validateOptions(options: Required<ChunkOptions>): void {
